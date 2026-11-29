@@ -6,6 +6,7 @@ import CryptoService from "./CryptoService.js";
 import { createReadStream, openAsBlob } from "node:fs";
 import { parse } from "node:path";
 import TempFolder from "./TempFolder.js";
+import { writeFile } from "node:fs/promises";
 
 export default class CloudKoshClient {
 
@@ -29,6 +30,19 @@ export default class CloudKoshClient {
         public readonly bucket: string
     ) {
 
+    }
+
+    async download(path: string) {
+        const r = await this.client
+            .get(`files/${this.namespace}/${this.bucket}/${path}`)
+            .asBlobResponse();
+
+        return r.result;
+    }
+
+    async downloadFile(path: string, filePath: string) {
+        const blob = await this.download(path);
+        await writeFile(filePath, blob.stream());
     }
 
     async upload(path: string, body: Readable) {
