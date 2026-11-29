@@ -5,6 +5,7 @@ import { Readable } from "node:stream";
 import CryptoService from "./CryptoService.js";
 import { createReadStream, openAsBlob } from "node:fs";
 import { parse } from "node:path";
+import TempFolder from "./TempFolder.js";
 
 export default class CloudKoshClient {
 
@@ -32,6 +33,16 @@ export default class CloudKoshClient {
 
     async upload(path: string, body: Readable) {
         // create sha256
+
+        // save as a temp file...
+        using folder = await TempFolder.create();
+
+        const file = await folder.createTempFile();
+
+        await file.writeAll(body);
+
+        return await this.uploadFile(path, file.filePath);
+
     }
 
     async uploadFile(path: string, filePath: string) {
