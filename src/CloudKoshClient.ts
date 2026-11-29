@@ -3,7 +3,7 @@ import mime from "mime-types";
 import FetchBuilder from "@web-atoms/fetch-builder";
 import { Readable } from "node:stream";
 import CryptoService from "./CryptoService.js";
-import { createReadStream, openAsBlob, statSync } from "node:fs";
+import { createReadStream, openAsBlob } from "node:fs";
 import { parse } from "node:path";
 
 export default class CloudKoshClient {
