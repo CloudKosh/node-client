@@ -89,10 +89,11 @@ export default class CloudKoshClient {
     // }
 
     private async login(key: any, secretAccessKey: any) {
-        const nonce = await FetchBuilder.get("auth/nonce").asText();
+        const client = FetchBuilder.url(this.baseUrl);
+        const nonce = await client.get("auth/nonce").asText();
         const sha256Base64 = hash("sha256", nonce + secretAccessKey, "base64"); 
-        const { authorization } = await FetchBuilder.post("auth/login").jsonBody({ key, nonce , sha256Base64 }).asJson<{ authorization }>();
-        this.client = FetchBuilder.header("Authorization", `Bearer ${authorization}`);
+        const { authorization } = await client.post("auth/login").jsonBody({ key, nonce , sha256Base64 }).asJson<{ authorization }>();
+        this.client = client.header("Authorization", `Bearer ${authorization}`);
     }
     
 }
