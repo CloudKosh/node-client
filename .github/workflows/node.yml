@@ -31,8 +31,5 @@ jobs:
       - name: Build JS
         run: npx tsc
 
-      - name: Build CSS
-        run: npm run build-css
-
       - name: Publish to NPM
         run: npm publish --access public
