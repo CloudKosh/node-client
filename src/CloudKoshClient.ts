@@ -81,6 +81,7 @@ export default class CloudKoshClient {
             .post(`files/${this.namespace}/${this.bucket}/${path}`)
             .form("sha256Base64", sha256Base64)
             .form("file" , blob, "file.dat")
+            .log(console.log)
             .asJson();
         
     }
@@ -91,12 +92,10 @@ export default class CloudKoshClient {
     private async login(key: any, secretAccessKey: any) {
         const client = FetchBuilder.url(this.baseUrl);
         const nonce = await client.get("auth/nonce")
-            .log(console.log)
             .asText();
         const sha256Base64 = hash("sha256", nonce + secretAccessKey, "base64"); 
         const { authorization } = await client.post("auth/login")
             .jsonBody({ key, nonce , sha256Base64 })
-            .log(console.log)
             .asJson<{ authorization }>();
         this.client = client.header("Authorization", `Bearer ${authorization}`);
     }
