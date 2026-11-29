@@ -18,8 +18,13 @@ export default class CloudKoshClient {
         bucket,
         accessKey,
         secretAccessKey,
+        secure = true,
     }) {
-        const c = new CloudKoshClient(`https://${host}/v1/api`, namespace, bucket);
+        const baseUrl = secure
+            ? `https://${host}/v1/api`
+            : `http://${host}/v1/api`;
+
+        const c = new CloudKoshClient(baseUrl, namespace, bucket);
         await c.login(accessKey, secretAccessKey);
         return c;
     }
